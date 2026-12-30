@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Loading Happiness for Bitto</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;min-height:100vh;overflow:hidden;
+ display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(ellipse at center,#290b35,#13051e 60%,#08020e);
+ color:#ff9ac9;font-family:Arial,sans-serif;
+}
+.screen{
+ width:92%;max-width:430px;text-align:center;
+ padding:20px 5px;position:relative;
+}
+.heart-logo{
+ font-size:100px;line-height:1.2;
+ color:#ff8fc3;text-shadow:0 0 25px #ff4eaa;
+ animation:pulse 1.5s infinite;margin-bottom:25px;
+}
+h1{
+ font-size:clamp(28px,8vw,42px);
+ line-height:1.2;margin:0;color:#ff9bc8;
+ text-shadow:0 0 15px #e94c9b;
+}
+.subtitle{font-size:15px;margin:22px 0 30px;line-height:1.5}
+.progress-box{
+ width:100%;height:18px;border:3px solid #ffb1d5;
+ border-radius:30px;background:#38102f;overflow:hidden;
+ box-shadow:0 0 15px #ff4eaa;
+}
+.progress-fill{
+ width:0%;height:100%;border-radius:30px;
+ background:linear-gradient(90deg,#ff4e91,#ff9ac9);
+ transition:width .2s ease;
+}
+.percent{font-size:38px;font-weight:bold;margin-top:17px}
+.hint{font-size:15px;margin-top:15px}
+.gift-area{display:none;margin-top:24px;animation:appear 1s ease}
+.gift{
+ display:inline-block;cursor:pointer;
+ animation:float 2s infinite;
+}
+.gift svg{
+ width:230px;max-width:75vw;
+ filter:drop-shadow(0 0 15px #ff5ba9);
+}
+.gift-text{font-size:18px;margin-top:12px}
+.spark{
+ position:fixed;color:#ff8fc3;font-size:22px;
+ animation:twinkle 2s infinite alternate;pointer-events:none;
+}
+@keyframes pulse{50%{transform:scale(1.08)}}
+@keyframes float{50%{transform:translateY(-10px)}}
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
+@keyframes twinkle{from{opacity:.2}to{opacity:1}}
+</style>
+</head>
+<body>
+
+<div class="spark" style="top:10%;left:10%">✦</div>
+<div class="spark" style="top:20%;right:12%">♡</div>
+<div class="spark" style="bottom:18%;left:12%">♡</div>
+<div class="spark" style="bottom:15%;right:10%">✦</div>
+
+<div class="screen" id="screen">
+ <div class="heart-logo">♡</div>
+ <h1>Loading Happiness for Bitto...</h1>
+ <div class="subtitle">
+  Hold on, Bitto! 2027 can't wait! 🙈 💗
+ </div>
+
+ <div class="progress-box">
+  <div class="progress-fill" id="progress"></div>
+ </div>
+
+ <div class="percent" id="percent">0%</div>
+ <div class="hint" id="hint">Tap anywhere on the screen ♡</div>
+
+ <div class="gift-area" id="giftArea">
+  <div class="gift" id="gift">
+   <svg viewBox="0 0 260 240"
+        xmlns="http://www.w3.org/2000/svg">
+    <path d="M15 160 Q-10 195 35 205 M245 160 Q275 195 225 205"
+     fill="none" stroke="#ff54ae" stroke-width="4"/>
+    <rect x="35" y="92" width="190" height="125"
+     rx="10" fill="#ff80b8" stroke="#9c205e" stroke-width="4"/>
+    <rect x="25" y="72" width="210" height="38"
+     rx="7" fill="#ffb5d5" stroke="#9c205e" stroke-width="4"/>
+    <rect x="115" y="73" width="30" height="144" fill="#c41468"/>
+    <path d="M130 75 C80 5 25 20 65 65 C85 85 110 80 130 75Z"
+     fill="#e91e79" stroke="#8c1550" stroke-width="4"/>
+    <path d="M130 75 C180 5 235 20 195 65 C175 85 150 80 130 75Z"
+     fill="#e91e79" stroke="#8c1550" stroke-width="4"/>
+    <ellipse cx="130" cy="75" rx="15" ry="12"
+     fill="#bd155e" stroke="#8c1550" stroke-width="3"/>
+    <path d="M130 88 L93 142 L105 145 L130 110Z" fill="#c41468"/>
+    <path d="M130 88 L167 142 L155 145 L130 110Z" fill="#c41468"/>
+    <path d="M160 135 Q195 115 205 150" fill="none"
+     stroke="#9c205e" stroke-width="3"/>
+    <path d="M185 140 L210 150 L205 180 L178 185 L165 162Z"
+     fill="#fff0f6" stroke="#9c205e" stroke-width="3"/>
+    <text x="188" y="169" text-anchor="middle"
+     font-size="19" font-weight="bold" fill="#8c1550">B♡</text>
+    <text x="65" y="165" font-size="20" fill="#b41461">♥</text>
+    <text x="160" y="200" font-size="20" fill="#b41461">♥</text>
+   </svg>
+  </div>
+  <div class="gift-text">Tap to Open, Bitto ❤️</div>
+ </div>
+</div>
+
+<script>
+const progress=document.getElementById("progress");
+const percent=document.getElementById("percent");
+const hint=document.getElementById("hint");
+const giftArea=document.getElementById("giftArea");
+const gift=document.getElementById("gift");
+
+let value=0;
+
+document.getElementById("screen").addEventListener("click",function(e){
+
+ if(value>=200) return;
+ value=Math.min(200,value+5);
+
+ progress.style.width=(value/2)+"%";
+ percent.textContent=value+"%";
+
+ if(value===200){
+  percent.textContent="200% ❤️";
+  hint.textContent="Your surprise is ready! 💗";
+  giftArea.style.display="block";
+ }
+});
+
+gift.addEventListener("click",function(e){
+ e.stopPropagation();
+ if(value>=200){
+  window.location.href="page4.html";
+ }
+});
+</script>
+</body>
+</html>
