@@ -1,0 +1,446 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Time Together ♡</title>
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  color: white;
+  overflow-x: hidden;
+  font-family: Georgia, serif;
+  background:
+    radial-gradient(ellipse at 50% 38%,
+    #7887bd 0%, #46537f 35%,
+    #242d53 70%, #0b1026 100%);
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.star {
+  position: absolute;
+  width: 2px;
+  height: 2px;
+  background: white;
+  border-radius: 50%;
+  box-shadow: 0 0 8px 2px #d9e3ff;
+  animation: twinkle 2s ease-in-out infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .2; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.7); }
+}
+
+.container {
+  position: relative;
+  z-index: 2;
+  min-height: 100svh;
+  display: flex;
+  align-items: center;
+  flex-direction: column;
+  justify-content: center;
+  padding: 28px 18px 30px;
+  text-align: center;
+}
+
+.eyebrow {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  letter-spacing: 5px;
+  color: #d4dafa;
+  margin-bottom: 13px;
+}
+
+h1 {
+  font-size: clamp(31px, 8vw, 43px);
+  font-weight: normal;
+  color: #f5f4ff;
+  text-shadow: 0 0 22px #b8c5ff;
+}
+
+.intro {
+  color: #d1d8f4;
+  font-size: 14px;
+  margin-top: 12px;
+}
+
+.moon-stage {
+  width: 280px;
+  height: 255px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 8px auto 0;
+}
+
+.moon-glow {
+  position: absolute;
+  width: 245px;
+  height: 245px;
+  border-radius: 50%;
+  background: #c4d3ff;
+  filter: blur(65px);
+  opacity: .32;
+  animation: glow 5s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from { opacity: .2; transform: scale(.9); }
+  to { opacity: .42; transform: scale(1.1); }
+}
+
+.moon {
+  width: 190px;
+  height: 190px;
+  border-radius: 50%;
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 30% 25%,
+    #fffef9 0%, #e6e8f6 25%,
+    #aeb9d7 58%, #657397 100%);
+  box-shadow:
+    inset -22px -14px 35px rgba(24,34,72,.55),
+    inset 12px 10px 25px rgba(255,255,255,.65),
+    0 0 30px #c4d3ff,
+    0 0 70px rgba(184,201,255,.5);
+  animation: float 5s ease-in-out infinite;
+  touch-action: none;
+  cursor: grab;
+}
+
+.moon:active { cursor: grabbing; }
+
+.moon-texture {
+  position: absolute;
+  inset: -5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 25% 30%,
+    rgba(100,112,151,.45) 0 7%, transparent 8%),
+    radial-gradient(circle at 65% 25%,
+    rgba(94,106,144,.38) 0 9%, transparent 10%),
+    radial-gradient(circle at 75% 65%,
+    rgba(88,101,139,.38) 0 12%, transparent 13%),
+    radial-gradient(circle at 35% 75%,
+    rgba(104,116,153,.35) 0 8%, transparent 9%),
+    radial-gradient(circle at 45% 45%,
+    rgba(255,255,255,.3) 0 5%, transparent 6%);
+  pointer-events: none;
+  transform: rotate(0deg);
+}
+
+.cloud {
+  position: absolute;
+  width: 150px;
+  height: 38px;
+  border-radius: 50%;
+  background: rgba(197,207,255,.3);
+  filter: blur(16px);
+  animation: cloudMove 9s ease-in-out infinite alternate;
+  pointer-events: none;
+}
+
+.cloud.one { top: 55px; left: -25px; }
+.cloud.two {
+  bottom: 35px;
+  right: -35px;
+  width: 180px;
+  animation-delay: -4s;
+}
+.cloud.three {
+  top: 115px;
+  right: -60px;
+  width: 120px;
+  animation-delay: -2s;
+}
+
+@keyframes cloudMove {
+  from { transform: translateX(-12px); opacity: .25; }
+  to { transform: translateX(25px); opacity: .7; }
+}
+
+@keyframes float {
+  0%,100% { translate: 0 0; }
+  50% { translate: 0 -10px; }
+}
+
+.date {
+  color: #dce2ff;
+  font-size: 12px;
+  letter-spacing: 1px;
+}
+
+.drag-hint {
+  font-family: Arial, sans-serif;
+  font-size: 10px;
+  color: #d7ddf5;
+  letter-spacing: 1.5px;
+  margin-top: 7px;
+  opacity: .8;
+}
+
+.timer {
+  width: min(100%, 360px);
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.time-box {
+  padding: 16px 8px;
+  border: 1px solid rgba(220,230,255,.3);
+  border-radius: 17px;
+  background: rgba(225,233,255,.09);
+  backdrop-filter: blur(12px);
+}
+
+.number {
+  font-family: Arial, sans-serif;
+  font-size: 32px;
+  font-weight: 300;
+  font-variant-numeric: tabular-nums;
+  color: #f1f3ff;
+  text-shadow: 0 0 14px #c5d3ff;
+}
+
+.unit {
+  font-family: Arial, sans-serif;
+  color: #cbd5f7;
+  font-size: 10px;
+  letter-spacing: 3px;
+  margin-top: 7px;
+}
+
+.footer {
+  margin-top: 22px;
+  color: #dce2ff;
+  font-size: 13px;
+  line-height: 1.8;
+  max-width: 330px;
+}
+
+.footer strong {
+  display: block;
+  color: #fff;
+  font-size: 17px;
+  font-weight: normal;
+  margin-top: 5px;
+}
+
+.heart {
+  color: #e5d7ff;
+  font-size: 20px;
+  margin-top: 8px;
+  animation: beat 1.5s infinite;
+}
+
+@keyframes beat {
+  50% { transform: scale(1.25); }
+}
+
+.next-btn {
+  margin-top: 23px;
+  padding: 15px 27px;
+  border: 1px solid rgba(255,255,255,.8);
+  border-radius: 40px;
+  background: linear-gradient(135deg,#b9c8f4,#ddd5ff);
+  color: #202849;
+  font-size: 11px;
+  letter-spacing: 2px;
+  font-family: Arial, sans-serif;
+  cursor: pointer;
+  box-shadow: 0 0 25px #9aaeea66;
+  transition: transform .25s, box-shadow .25s;
+}
+
+.next-btn:active {
+  transform: scale(.95);
+}
+
+@media(max-height: 760px) {
+  .container { padding-top: 15px; }
+  .moon-stage { height: 190px; width: 230px; }
+  .moon { width: 145px; height: 145px; }
+  .timer { margin-top: 13px; gap: 8px; }
+  .time-box { padding: 10px; }
+  .number { font-size: 27px; }
+  .footer { margin-top: 12px; }
+  .next-btn { margin-top: 14px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky" id="sky"></div>
+
+<main class="container">
+
+  <div class="eyebrow">A LITTLE UNIVERSE OF US</div>
+
+  <h1>Our Time Together ♡</h1>
+
+  <p class="intro">Every second has its own story...</p>
+
+  <div class="moon-stage">
+    <div class="moon-glow"></div>
+
+    <div class="cloud one"></div>
+    <div class="cloud two"></div>
+    <div class="cloud three"></div>
+
+    <div class="moon" id="moon">
+      <div class="moon-texture" id="moonTexture"></div>
+    </div>
+  </div>
+
+  <div class="date">
+    Since 26 June 2026 · 03:15 PM
+  </div>
+
+  <div class="drag-hint">
+    ↔ TOUCH & DRAG THE MOON TO ROTATE
+  </div>
+
+  <div class="timer">
+    <div class="time-box">
+      <div class="number" id="days">000</div>
+      <div class="unit">DAYS</div>
+    </div>
+
+    <div class="time-box">
+      <div class="number" id="hours">00</div>
+      <div class="unit">HOURS</div>
+    </div>
+
+    <div class="time-box">
+      <div class="number" id="minutes">00</div>
+      <div class="unit">MINUTES</div>
+    </div>
+
+    <div class="time-box">
+      <div class="number" id="seconds">00</div>
+      <div class="unit">SECONDS</div>
+    </div>
+  </div>
+
+  <div class="footer">
+    Not just counting time, but cherishing every moment.
+    <strong>And our story goes on... ♡</strong>
+    <div class="heart">♥</div>
+  </div>
+
+  <button class="next-btn" onclick="goNext()">
+    ONE MORE SURPRISE ♡ →
+  </button>
+
+</main>
+
+<script>
+// Stars
+const sky = document.getElementById("sky");
+
+for (let i = 0; i < 110; i++) {
+  const star = document.createElement("span");
+  star.className = "star";
+  star.style.left = Math.random() * 100 + "%";
+  star.style.top = Math.random() * 100 + "%";
+  star.style.animationDelay = Math.random() * 4 + "s";
+  star.style.animationDuration =
+    (2 + Math.random() * 3) + "s";
+  sky.appendChild(star);
+}
+
+// Live timer
+const startDate = new Date(
+  "2026-06-26T15:15:00+05:30"
+);
+
+function updateTimer() {
+  let diff = Math.max(
+    0, Date.now() - startDate.getTime()
+  );
+
+  const days = Math.floor(diff / 86400000);
+  diff %= 86400000;
+
+  const hours = Math.floor(diff / 3600000);
+  diff %= 3600000;
+
+  const minutes = Math.floor(diff / 60000);
+  const seconds = Math.floor((diff % 60000) / 1000);
+
+  document.getElementById("days").textContent =
+    String(days).padStart(3, "0");
+
+  document.getElementById("hours").textContent =
+    String(hours).padStart(2, "0");
+
+  document.getElementById("minutes").textContent =
+    String(minutes).padStart(2, "0");
+
+  document.getElementById("seconds").textContent =
+    String(seconds).padStart(2, "0");
+}
+
+updateTimer();
+setInterval(updateTimer, 1000);
+
+// Manual moon rotation
+const moon = document.getElementById("moon");
+const moonTexture = document.getElementById("moonTexture");
+
+let dragging = false;
+let lastX = 0;
+let rotation = 0;
+
+moon.addEventListener("pointerdown", (e) => {
+  dragging = true;
+  lastX = e.clientX;
+  moon.setPointerCapture(e.pointerId);
+});
+
+moon.addEventListener("pointermove", (e) => {
+  if (!dragging) return;
+
+  const movement = e.clientX - lastX;
+  rotation += movement * 1.2;
+
+  moonTexture.style.transform =
+    `rotate(${rotation}deg)`;
+
+  lastX = e.clientX;
+});
+
+function stopRotation() {
+  dragging = false;
+}
+
+moon.addEventListener("pointerup", stopRotation);
+moon.addEventListener("pointercancel", stopRotation);
+
+// Next page navigation
+function goNext() {
+  window.location.href = "page6.html";
+}
+</script>
+
+</body>
+</html>
