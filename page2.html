@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Surprise</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  font-family: Georgia, serif;
+  background: #190a13;
+  color: #fff;
+}
+
+.container {
+  width: 90%;
+  max-width: 370px;
+  text-align: center;
+}
+
+h2 {
+  font-size: 23px;
+  font-weight: normal;
+  letter-spacing: 1px;
+  margin-bottom: 40px;
+}
+
+.subtitle {
+  font-family: Arial, sans-serif;
+  font-size: 12px;
+  letter-spacing: 2px;
+  color: #e9a9c4;
+  margin-top: -25px;
+  margin-bottom: 35px;
+}
+
+.stack {
+  position: relative;
+  width: 100%;
+  height: 320px;
+}
+
+.paper {
+  position: absolute;
+  inset: 0;
+  padding: 35px 22px;
+  color: #48283a;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  clip-path: polygon(
+    0% 2%, 8% 0%, 17% 2%, 27% 0%, 38% 2%,
+    49% 0%, 60% 2%, 71% 0%, 82% 2%, 92% 0%,
+    100% 2%, 98% 14%, 100% 27%, 98% 40%,
+    100% 53%, 98% 67%, 100% 80%, 98% 100%,
+    85% 98%, 72% 100%, 60% 98%, 47% 100%,
+    34% 98%, 20% 100%, 8% 98%, 0% 100%,
+    2% 85%, 0% 70%, 2% 55%, 0% 40%, 2% 25%
+  );
+}
+
+.paper:nth-child(1) {
+  background: #f4cbdc;
+}
+
+.paper:nth-child(2) {
+  background: #fff0e8;
+}
+
+.paper:nth-child(3) {
+  background: #e9a9c4;
+}
+
+.paper:nth-child(4) {
+  background: #f9dce8;
+}
+
+.paper .tape {
+  position: absolute;
+  top: 10px;
+  width: 75px;
+  height: 19px;
+  background: #d78eaa;
+  opacity: .65;
+  transform: rotate(-5deg);
+}
+
+.paper:nth-child(2) .tape {
+  background: #d8b9a9;
+  transform: rotate(5deg);
+}
+
+.paper:nth-child(3) .tape {
+  background: #c8799b;
+}
+
+.paper:nth-child(4) .tape {
+  background: #e6b6c7;
+  transform: rotate(4deg);
+}
+
+.small {
+  font-family: Arial, sans-serif;
+  font-size: 11px;
+  letter-spacing: 3px;
+  margin-bottom: 18px;
+  opacity: .7;
+}
+
+.paper h3 {
+  font-size: 29px;
+  font-weight: normal;
+  margin: 0;
+  text-align: center;
+}
+
+.heart {
+  font-size: 27px;
+  margin-top: 20px;
+  color: #b85d82;
+}
+
+.doodle {
+  position: absolute;
+  font-size: 20px;
+}
+
+.d1 {
+  top: 55px;
+  left: 30px;
+}
+
+.d2 {
+  bottom: 45px;
+  right: 30px;
+}
+
+.d3 {
+  top: 60px;
+  right: 35px;
+}
+
+.gift-area {
+  display: none;
+  margin-top: 20px;
+}
+
+.gift {
+  font-size: 95px;
+  cursor: pointer;
+  animation: bounce 1.5s infinite;
+}
+
+.gift-text {
+  font-family: Arial, sans-serif;
+  color: #e9a9c4;
+  font-size: 12px;
+  letter-spacing: 3px;
+  margin-top: 10px;
+}
+
+@keyframes bounce {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <h2 id="heading">A Little Cleanup ❤️</h2>
+  <div class="subtitle">LET'S MAKE SOME SPACE</div>
+
+  <div class="stack" id="stack">
+
+    <div class="paper">
+      <div class="tape"></div>
+      <span class="doodle d1">♡</span>
+      <span class="doodle d2">✦</span>
+      <div class="small">FIRST THING</div>
+      <h3>Distractions</h3>
+      <div class="heart">♡</div>
+    </div>
+
+    <div class="paper">
+      <div class="tape"></div>
+      <span class="doodle d1">✿</span>
+      <span class="doodle d2">♡</span>
+      <div class="small">LET IT GO</div>
+      <h3>Stress</h3>
+      <div class="heart">♡</div>
+    </div>
+
+    <div class="paper">
+      <div class="tape"></div>
+      <span class="doodle d1">♡</span>
+      <span class="doodle d3">✦</span>
+      <div class="small">NO MORE</div>
+      <h3>Worries</h3>
+      <div class="heart">♡</div>
+    </div>
+
+    <div class="paper">
+      <div class="tape"></div>
+      <span class="doodle d1">✿</span>
+      <span class="doodle d2">♡</span>
+      <div class="small">GOODBYE</div>
+      <h3>Bad Vibes</h3>
+      <div class="heart">♡</div>
+    </div>
+
+  </div>
+
+  <div class="gift-area" id="giftArea">
+    <div class="gift" onclick="openGift()">🎁</div>
+    <div class="gift-text">A LITTLE GIFT FOR YOU</div>
+  </div>
+
+</div>
+
+<script>
+const stack = document.getElementById("stack");
+const heading = document.getElementById("heading");
+const giftArea = document.getElementById("giftArea");
+
+let activePaper = null;
+let startX = 0;
+let startY = 0;
+let dx = 0;
+let dy = 0;
+let dragging = false;
+
+const papers = [...document.querySelectorAll(".paper")];
+
+papers.forEach((paper, index) => {
+  paper.style.zIndex = index + 1;
+  paper.style.setProperty("--base-rotation",
+    `${[-2, 2, -1, 1][index]}deg`);
+  paper.style.transform =
+    `rotate(${[-2, 2, -1, 1][index]}deg)`;
+});
+
+function getTopPaper() {
+  const remaining = papers.filter(
+    paper => !paper.classList.contains("removed")
+  );
+  return remaining[remaining.length - 1] || null;
+}
+
+function startDrag(e) {
+  const top = getTopPaper();
+
+  if (e.currentTarget !== top) return;
+
+  activePaper = top;
+  startX = e.clientX;
+  startY = e.clientY;
+  dx = 0;
+  dy = 0;
+  dragging = true;
+
+  activePaper.setPointerCapture(e.pointerId);
+  activePaper.style.transition = "none";
+}
+
+function moveDrag(e) {
+  if (!dragging || !activePaper) return;
+
+  dx = e.clientX - startX;
+  dy = e.clientY - startY;
+
+  const rotation = dx / 18;
+
+  activePaper.style.transform =
+    `translate(${dx}px, ${dy}px) rotate(${rotation}deg)`;
+}
+
+function endDrag() {
+  if (!dragging || !activePaper) return;
+
+  dragging = false;
+
+  const paper = activePaper;
+
+  if (Math.abs(dx) > 100) {
+    const direction = dx > 0 ? 1 : -1;
+
+    paper.style.transition =
+      "transform .4s ease, opacity .4s ease";
+
+    paper.style.transform =
+      `translate(${direction * 600}px, ${dy}px) rotate(${direction * 30}deg)`;
+
+    paper.style.opacity = "0";
+
+    setTimeout(() => {
+      paper.classList.add("removed");
+      paper.style.display = "none";
+
+      if (!getTopPaper()) {
+        stack.style.display = "none";
+        heading.textContent = "Just For You ❤️";
+        giftArea.style.display = "block";
+      }
+    }, 420);
+
+  } else {
+    paper.style.transition = "transform .3s ease";
+    paper.style.transform =
+      `rotate(${[-2, 2, -1, 1][papers.indexOf(paper)]}deg)`;
+  }
+
+  activePaper = null;
+}
+
+papers.forEach(paper => {
+  paper.addEventListener("pointerdown", startDrag);
+  paper.addEventListener("pointermove", moveDrag);
+  paper.addEventListener("pointerup", endDrag);
+  paper.addEventListener("pointercancel", endDrag);
+});
+
+function openGift() {
+  window.location.href = "page3.html";
+}
+</script>
+
+</body>
+</html>
