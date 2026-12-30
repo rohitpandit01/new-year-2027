@@ -4,42 +4,214 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Our Memory Galaxy ♡</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090713;color:white;font-family:Arial,sans-serif;overflow:hidden}
-.galaxy{position:relative;width:100%;height:100svh;min-height:650px;overflow:hidden;background:radial-gradient(ellipse at 50% 55%,#24102e,#100b20 52%,#080711)}
-.stars{position:absolute;inset:0;opacity:.8;background-image:radial-gradient(2px 2px at 8% 8%,#fff,transparent),radial-gradient(2px 2px at 68% 12%,#fff,transparent),radial-gradient(2px 2px at 90% 25%,#fff,transparent),radial-gradient(2px 2px at 30% 38%,#fff,transparent),radial-gradient(2px 2px at 76% 48%,#fff,transparent),radial-gradient(2px 2px at 15% 55%,#fff,transparent),radial-gradient(2px 2px at 50% 75%,#fff,transparent),radial-gradient(2px 2px at 85% 82%,#fff,transparent);background-size:330px 330px;animation:twinkle 4s infinite alternate}
-@keyframes twinkle{to{opacity:.25}}
-.heading{position:absolute;top:5%;width:100%;text-align:center;z-index:10}
-.eyebrow{font-size:11px;letter-spacing:5px;color:#c9a9e8}
-h1{font-size:clamp(29px,7vw,48px);font-weight:300;font-style:italic;margin:23px 0 18px}
-.subtitle{color:#c9c0d4;font-size:15px}
 
-.planet{position:absolute;border-radius:50%;cursor:pointer;z-index:2;background-size:200% 100%;background-repeat:repeat-x;box-shadow:inset -18px -8px 30px #000b,inset 8px 5px 15px #ffffff30,0 0 25px var(--glow);animation:planetSpin 18s linear infinite;transition:left .85s cubic-bezier(.22,.8,.25,1),top .85s cubic-bezier(.22,.8,.25,1),transform .85s cubic-bezier(.22,.8,.25,1),filter .4s ease}
-.planet::after{content:"";position:absolute;inset:0;border-radius:50%;background:linear-gradient(110deg,transparent 30%,#0009 100%);pointer-events:none}
-@keyframes planetSpin{from{background-position:0 0}to{background-position:200% 0}}
-.earth{width:23vw;height:23vw;max-width:120px;max-height:120px;left:4%;top:62%;--glow:#1c6caa;background-image:url("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg")}
-.mars{width:46vw;height:46vw;max-width:230px;max-height:230px;left:50%;top:54%;transform:translate(-50%,-50%);--glow:#a64a28;background-image:url("https://threejs.org/examples/textures/planets/mars_1k_color.jpg")}
-.saturn{width:24vw;height:24vw;max-width:125px;max-height:125px;right:4%;top:62%;--glow:#b69b67;background-image:url("https://threejs.org/examples/textures/planets/saturn.jpg")}
-.saturn:before{content:"";position:absolute;width:155%;height:40%;left:-27%;top:30%;border:10px solid #c5ad8a99;border-radius:50%;transform:rotate(-23deg);z-index:-1}
-.uranus{width:15vw;height:15vw;max-width:75px;max-height:75px;left:3%;top:82%;--glow:#4a9eae;background-image:url("https://threejs.org/examples/textures/planets/uranus.jpg")}
-.neptune{width:15vw;height:15vw;max-width:75px;max-height:75px;left:50%;top:87%;transform:translateX(-50%);--glow:#2855a0;background-image:url("https://threejs.org/examples/textures/planets/neptune.jpg")}
-.jupiter{width:16vw;height:16vw;max-width:82px;max-height:82px;right:3%;top:82%;--glow:#9a7051;background-image:url("https://threejs.org/examples/textures/planets/jupiter.jpg")}
-.planet.selected{z-index:8;filter:brightness(1.2)}
+body{
+margin:0;
+background:#090713;
+color:white;
+font-family:Arial,sans-serif;
+overflow-x:hidden;
+overflow-y:auto;
+}
 
-.frame{position:absolute;width:17vw;height:19vw;max-width:95px;max-height:105px;background:#f5e8ee;box-shadow:0 5px 18px #0007;z-index:5;pointer-events:none;transition:left .85s cubic-bezier(.22,.8,.25,1),top .85s cubic-bezier(.22,.8,.25,1),transform .85s cubic-bezier(.22,.8,.25,1),filter .4s ease,opacity .4s ease}
-.frame:before{content:"";position:absolute;width:35%;height:15px;background:#c69cb8aa;top:-8px;left:32%;transform:rotate(-8deg);z-index:2}
-.frame img{width:100%;height:100%;object-fit:cover}
-.frame.blurred{filter:blur(5px);opacity:.48}
-.frame.active{filter:blur(0);opacity:1;z-index:9}
-.f-mars{width:33vw;height:38vw;max-width:165px;max-height:190px;left:50%;top:42%;transform:translateX(-50%) rotate(-2deg)}
+.galaxy{
+position:relative;
+width:100%;
+height:100svh;
+min-height:650px;
+overflow:hidden;
+background:radial-gradient(ellipse at 50% 55%,#24102e,#100b20 52%,#080711);
+}
+
+.stars{
+position:absolute;
+inset:0;
+opacity:.8;
+background-image:radial-gradient(2px 2px at 8% 8%,#fff,transparent),radial-gradient(2px 2px at 68% 12%,#fff,transparent),radial-gradient(2px 2px at 90% 25%,#fff,transparent),radial-gradient(2px 2px at 30% 38%,#fff,transparent),radial-gradient(2px 2px at 76% 48%,#fff,transparent),radial-gradient(2px 2px at 15% 55%,#fff,transparent),radial-gradient(2px 2px at 50% 75%,#fff,transparent),radial-gradient(2px 2px at 85% 82%,#fff,transparent);
+background-size:330px 330px;
+animation:twinkle 4s infinite alternate;
+}
+
+@keyframes twinkle{
+to{opacity:.25}
+}
+
+.heading{
+position:absolute;
+top:5%;
+width:100%;
+text-align:center;
+z-index:10;
+}
+
+.eyebrow{
+font-size:11px;
+letter-spacing:5px;
+color:#c9a9e8;
+}
+
+h1{
+font-size:clamp(29px,7vw,48px);
+font-weight:300;
+font-style:italic;
+margin:23px 0 18px;
+}
+
+.subtitle{
+color:#c9c0d4;
+font-size:15px;
+}
+
+.planet{
+position:absolute;
+border-radius:50%;
+cursor:pointer;
+z-index:2;
+background-size:200% 100%;
+background-repeat:repeat-x;
+box-shadow:inset -18px -8px 30px #000b,inset 8px 5px 15px #ffffff30,0 0 25px var(--glow);
+animation:planetSpin 18s linear infinite;
+transition:left .85s cubic-bezier(.22,.8,.25,1),top .85s cubic-bezier(.22,.8,.25,1),transform .85s cubic-bezier(.22,.8,.25,1),filter .4s ease;
+}
+
+.planet::after{
+content:"";
+position:absolute;
+inset:0;
+border-radius:50%;
+background:linear-gradient(110deg,transparent 30%,#0009 100%);
+pointer-events:none;
+}
+
+@keyframes planetSpin{
+from{background-position:0 0}
+to{background-position:200% 0}
+}
+
+.earth{
+width:23vw;height:23vw;max-width:120px;max-height:120px;
+left:4%;top:62%;
+--glow:#1c6caa;
+background-image:url("https://threejs.org/examples/textures/planets/earth_atmos_2048.jpg");
+}
+
+.mars{
+width:46vw;height:46vw;max-width:230px;max-height:230px;
+left:50%;top:54%;
+transform:translate(-50%,-50%);
+--glow:#a64a28;
+background-image:url("https://threejs.org/examples/textures/planets/mars_1k_color.jpg");
+}
+
+.saturn{
+width:24vw;height:24vw;max-width:125px;max-height:125px;
+right:4%;top:62%;
+--glow:#b69b67;
+background-image:url("https://threejs.org/examples/textures/planets/saturn.jpg");
+}
+
+.saturn:before{
+content:"";
+position:absolute;
+width:155%;height:40%;
+left:-27%;top:30%;
+border:10px solid #c5ad8a99;
+border-radius:50%;
+transform:rotate(-23deg);
+z-index:-1;
+}
+
+.uranus{
+width:15vw;height:15vw;max-width:75px;max-height:75px;
+left:3%;top:82%;
+--glow:#4a9eae;
+background-image:url("https://threejs.org/examples/textures/planets/uranus.jpg");
+}
+
+.neptune{
+width:15vw;height:15vw;max-width:75px;max-height:75px;
+left:50%;top:87%;
+transform:translateX(-50%);
+--glow:#2855a0;
+background-image:url("https://threejs.org/examples/textures/planets/neptune.jpg");
+}
+
+.jupiter{
+width:16vw;height:16vw;max-width:82px;max-height:82px;
+right:3%;top:82%;
+--glow:#9a7051;
+background-image:url("https://threejs.org/examples/textures/planets/jupiter.jpg");
+}
+
+.planet.selected{
+z-index:8;
+filter:brightness(1.2);
+}
+
+.frame{
+position:absolute;
+width:17vw;height:19vw;
+max-width:95px;max-height:105px;
+background:#f5e8ee;
+box-shadow:0 5px 18px #0007;
+z-index:5;
+pointer-events:none;
+transition:left .85s cubic-bezier(.22,.8,.25,1),top .85s cubic-bezier(.22,.8,.25,1),transform .85s cubic-bezier(.22,.8,.25,1),filter .4s ease,opacity .4s ease;
+}
+
+.frame:before{
+content:"";
+position:absolute;
+width:35%;height:15px;
+background:#c69cb8aa;
+top:-8px;left:32%;
+transform:rotate(-8deg);
+z-index:2;
+}
+
+.frame img{
+width:100%;height:100%;
+object-fit:cover;
+}
+
+.frame.blurred{
+filter:blur(5px);
+opacity:.48;
+}
+
+.frame.active{
+filter:blur(0);
+opacity:1;
+z-index:9;
+}
+
+.f-mars{
+width:33vw;height:38vw;
+max-width:165px;max-height:190px;
+left:50%;top:42%;
+transform:translateX(-50%) rotate(-2deg);
+}
+
 .f-earth{left:7%;top:57%;transform:rotate(-5deg)}
 .f-saturn{right:7%;top:57%;transform:rotate(-4deg)}
 .f-uranus{left:3%;top:79%;transform:rotate(-5deg)}
 .f-neptune{left:45%;top:85%;transform:rotate(-3deg)}
 .f-jupiter{right:3%;top:79%;transform:rotate(-5deg)}
 
-.name{position:absolute;z-index:6;font-size:13px;color:#eee0f5;text-align:center;white-space:nowrap;text-shadow:0 2px 8px #000;transition:left .85s cubic-bezier(.22,.8,.25,1),top .85s cubic-bezier(.22,.8,.25,1),transform .85s cubic-bezier(.22,.8,.25,1)}
+.name{
+position:absolute;
+z-index:6;
+font-size:13px;
+color:#eee0f5;
+text-align:center;
+white-space:nowrap;
+text-shadow:0 2px 8px #000;
+transition:left .85s cubic-bezier(.22,.8,.25,1),top .85s cubic-bezier(.22,.8,.25,1),transform .85s cubic-bezier(.22,.8,.25,1);
+}
+
 .n-mars{top:72%;left:50%;transform:translateX(-50%);font-size:21px}
 .n-earth{top:75%;left:13%}
 .n-saturn{top:75%;right:13%}
@@ -47,15 +219,76 @@ h1{font-size:clamp(29px,7vw,48px);font-weight:300;font-style:italic;margin:23px 
 .n-neptune{top:96%;left:50%;transform:translateX(-50%);font-size:10px}
 .n-jupiter{top:91%;right:5%;font-size:10px}
 
-.memory{position:absolute;bottom:2.5%;left:5%;width:90%;min-height:125px;padding:18px 12px;text-align:center;border:1px solid #79518c;border-radius:25px;background:#120b20ee;z-index:10;box-shadow:0 0 20px #9e65ba20}
-.memory h2{font-size:25px;font-weight:300;font-style:italic;margin:5px 0 12px}
-.memory p{color:#c9bfd4;margin:0 0 14px;font-size:14px}
-.counter{color:#c79be7;letter-spacing:4px;font-size:13px}
+.memory{
+position:absolute;
+bottom:2.5%;
+left:5%;
+width:90%;
+min-height:125px;
+padding:18px 12px;
+text-align:center;
+border:1px solid #79518c;
+border-radius:25px;
+background:#120b20ee;
+z-index:10;
+box-shadow:0 0 20px #9e65ba20;
+}
+
+.memory h2{
+font-size:25px;
+font-weight:300;
+font-style:italic;
+margin:5px 0 12px;
+}
+
+.memory p{
+color:#c9bfd4;
+margin:0 0 14px;
+font-size:14px;
+}
+
+.counter{
+color:#c79be7;
+letter-spacing:4px;
+font-size:13px;
+}
+
+/* Next page button */
+.next-area{
+min-height:105px;
+padding:25px 10px 35px;
+text-align:center;
+background:#090713;
+}
+
+.next-journey-btn{
+display:inline-block;
+padding:14px 28px;
+color:#fff;
+background:linear-gradient(135deg,#c77dff,#ff70a6);
+border:1px solid rgba(255,255,255,.4);
+border-radius:30px;
+text-decoration:none;
+font-family:Georgia,serif;
+font-size:15px;
+letter-spacing:1px;
+box-shadow:0 0 22px rgba(220,120,255,.4);
+transition:.3s;
+}
+
+.next-journey-btn:hover{
+transform:scale(1.06);
+box-shadow:0 0 30px rgba(255,120,200,.7);
+}
 </style>
 </head>
+
 <body>
+
 <div class="galaxy">
+
 <div class="stars"></div>
+
 <header class="heading">
 <div class="eyebrow">A UNIVERSE MADE OF MEMORIES</div>
 <h1>Our Memory Galaxy ♡</h1>
@@ -88,6 +321,13 @@ h1{font-size:clamp(29px,7vw,48px);font-weight:300;font-style:italic;margin:23px 
 <p id="memoryText">The smallest things can mean the most.</p>
 <div class="counter" id="counter">MEMORY 02 / 06</div>
 </div>
+
+</div>
+
+<div class="next-area">
+<a href="page5.html" class="next-journey-btn">
+Continue Our Journey ♡ →
+</a>
 </div>
 
 <script>
@@ -114,6 +354,7 @@ const slots=[
 ];
 
 function selectPlanet(index){
+
 const order=[
 index,
 (index+5)%6,
@@ -124,6 +365,7 @@ index,
 ];
 
 order.forEach((planetIndex,slotIndex)=>{
+
 const pos=slots[slotIndex];
 const planet=planets[planetIndex];
 const frame=frames[planetIndex];
@@ -149,44 +391,22 @@ name.style.transform="translateX(-50%)";
 planet.classList.toggle("selected",slotIndex===0);
 frame.classList.toggle("active",slotIndex===0);
 frame.classList.toggle("blurred",slotIndex!==0);
+
 });
 
 document.getElementById("memoryTitle").textContent=memories[index].title;
 document.getElementById("memoryText").textContent=memories[index].text;
 document.getElementById("counter").textContent=
 `MEMORY ${String(index+1).padStart(2,"0")} / 06`;
+
 }
 
 planets.forEach((planet,index)=>{
 planet.addEventListener("click",()=>selectPlanet(index));
 });
+
 selectPlanet(1);
 </script>
-  <a href="page5.html" class="next-journey-btn">
-  Continue Our Journey ♡ →
-</a>
 
-<style>
-.next-journey-btn {
-  display: block;
-  width: fit-content;
-  margin: 45px auto 30px;
-  padding: 14px 28px;
-  color: #fff;
-  background: linear-gradient(135deg, #c77dff, #ff70a6);
-  border: 1px solid rgba(255,255,255,.4);
-  border-radius: 30px;
-  text-decoration: none;
-  font-family: Georgia, serif;
-  font-size: 15px;
-  letter-spacing: 1px;
-  box-shadow: 0 0 22px rgba(220,120,255,.4);
-  transition: .3s;
-}
-.next-journey-btn:hover {
-  transform: scale(1.06);
-  box-shadow: 0 0 30px rgba(255,120,200,.7);
-}
-</style>
 </body>
 </html>
