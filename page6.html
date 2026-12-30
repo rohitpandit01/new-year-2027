@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Bitto ♡</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  min-height:100vh;
+  font-family:Georgia,serif;
+  color:#fff;
+  background:
+    radial-gradient(ellipse at 50% 40%,#55517f 0%,#292744 48%,#101426 100%);
+  overflow-x:hidden;
+}
+.stars{
+  position:fixed;inset:0;pointer-events:none;
+  background-image:
+  radial-gradient(2px 2px at 15% 20%,#fff,transparent),
+  radial-gradient(2px 2px at 80% 15%,#fff,transparent),
+  radial-gradient(2px 2px at 65% 70%,#fff,transparent),
+  radial-gradient(1.5px 1.5px at 30% 80%,#fff,transparent),
+  radial-gradient(2px 2px at 90% 55%,#fff,transparent),
+  radial-gradient(1px 1px at 45% 35%,#fff,transparent);
+  background-size:260px 240px;
+  animation:twinkle 4s infinite alternate;
+}
+@keyframes twinkle{from{opacity:.35}to{opacity:1}}
+
+.container{
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  padding:35px 18px;
+  position:relative;
+  z-index:1;
+}
+.heading{
+  text-align:center;
+  margin-bottom:42px;
+}
+.heading small{
+  color:#d9c7f5;
+  letter-spacing:3px;
+  font-size:10px;
+}
+.heading h1{
+  font-weight:normal;
+  font-size:clamp(30px,8vw,43px);
+  margin:12px 0;
+  color:#ffe1f1;
+  text-shadow:0 0 20px #e8a8dc;
+}
+.heading p{color:#d8cce9;font-size:13px}
+
+.envelope-area{
+  text-align:center;
+  cursor:pointer;
+  transition:.5s;
+}
+.envelope{
+  width:230px;height:150px;
+  position:relative;
+  background:linear-gradient(145deg,#e9c9df,#b99acb);
+  border-radius:5px;
+  box-shadow:0 15px 45px #08081799,0 0 30px #d8a9ed55;
+  margin:auto;
+  transition:transform .7s;
+}
+.envelope:before{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(35deg,#d5b0d0 50%,transparent 50%);
+  z-index:2;
+}
+.envelope:after{
+  content:"";
+  position:absolute;inset:0;
+  background:linear-gradient(-35deg,#f0d4e8 50%,transparent 50%);
+  z-index:2;
+}
+.flap{
+  position:absolute;top:0;left:0;
+  width:100%;height:100%;
+  background:#f3d9ec;
+  clip-path:polygon(0 0,100% 0,50% 58%);
+  transform-origin:top;
+  transition:transform .8s;
+  z-index:4;
+}
+.seal{
+  position:absolute;
+  z-index:5;
+  top:57px;left:calc(50% - 21px);
+  width:42px;height:42px;
+  background:radial-gradient(circle at 35% 30%,#ffb7d7,#b94c83);
+  border-radius:50%;
+  display:grid;place-items:center;
+  box-shadow:0 0 18px #ffb5dd;
+  font-size:20px;
+}
+.envelope-label{
+  position:absolute;z-index:6;
+  bottom:12px;left:0;width:100%;
+  font-size:12px;color:#67405e;
+  letter-spacing:1px;
+}
+.tap-text{
+  margin-top:25px;
+  color:#f2d9f2;
+  font-size:13px;
+  letter-spacing:1px;
+  animation:pulse 2s infinite;
+}
+@keyframes pulse{50%{opacity:.45}}
+
+.letter-wrap{
+  display:none;
+  width:100%;
+  max-width:480px;
+  animation:appear 1s ease;
+}
+@keyframes appear{
+  from{opacity:0;transform:translateY(25px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.paper{
+  background:linear-gradient(145deg,#fff8ed,#f0dfd5);
+  color:#594352;
+  border-radius:5px;
+  padding:28px 23px;
+  box-shadow:0 15px 50px #08081799;
+  position:relative;
+  overflow:hidden;
+}
+.paper:before{
+  content:"";
+  position:absolute;
+  inset:8px;
+  border:1px solid #d9bfc8;
+  pointer-events:none;
+}
+.paper-content{position:relative;z-index:1}
+.letter-top{
+  text-align:center;
+  color:#a47792;
+  font-size:10px;
+  letter-spacing:2px;
+  margin-bottom:25px;
+}
+.paper h2{
+  font-size:27px;
+  font-weight:normal;
+  color:#895a79;
+  margin-bottom:20px;
+}
+.paper p{
+  font-size:15px;
+  line-height:1.85;
+  margin:0 0 17px;
+}
+.paper .love{
+  color:#b34e83;
+  font-weight:bold;
+  font-size:17px;
+  text-align:center;
+  margin:26px 0;
+}
+.paper .closing{
+  text-align:right;
+  margin-top:28px;
+  color:#895a79;
+  font-style:italic;
+}
+.paper .signature{
+  text-align:right;
+  color:#a14c7c;
+  font-size:21px;
+  font-weight:bold;
+  margin-top:8px;
+}
+.end{
+  text-align:center;
+  margin-top:25px;
+  padding:22px 10px;
+}
+.end h2{
+  color:#ffe0f0;
+  font-size:25px;
+  font-weight:normal;
+  text-shadow:0 0 15px #e9a6df;
+}
+.end p{color:#ded0ed;font-size:13px;line-height:1.7}
+.heart{font-size:30px;margin:12px}
+.hidden{display:none}
+.open .flap{transform:rotateX(180deg)}
+.open .envelope{transform:translateY(12px) scale(.92)}
+@media(max-width:380px){
+ .paper{padding:25px 18px}
+ .paper p{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+<div class="stars"></div>
+
+<main class="container">
+  <div class="heading">
+    <small>A LITTLE MESSAGE FROM MY HEART</small>
+    <h1>For My Bitto ♡</h1>
+    <p>Some words I've been wanting to tell you...</p>
+  </div>
+
+  <div class="envelope-area" id="envelopeArea" onclick="openLetter()">
+    <div class="envelope" id="envelope">
+      <div class="flap"></div>
+      <div class="seal">♡</div>
+      <div class="envelope-label">FOR MY BITTO</div>
+    </div>
+    <div class="tap-text">✦ TAP TO OPEN ✦</div>
+  </div>
+
+  <section class="letter-wrap" id="letter">
+    <div class="paper">
+      <div class="paper-content">
+        <div class="letter-top">A LETTER WRITTEN WITH LOVE ♡</div>
+
+        <h2>My Dear Bitto, ♡</h2>
+
+        <p>Pta nahi kaha se start karu... kyuki tumhare liye likhne baithta hu na toh dimag mein bahut kuch aata hai, lekin words mein sab kuch keh pana thoda mushkil ho jata hai.</p>
+
+        <p>Sabse phle toh thank you meri life ka itna beautiful part banne ke liye. ❤️</p>
+
+        <p>Pta hai, tumhe shayad iska andaza bhi nahi hoga ki tumhari chhoti-chhoti baatein mere liye kitni mayne rakhti hain. Tumhara ek message, tumhari hasi, tumhara mujhe tang karna aur kabhi-kabhi bina kisi reason ke tumhari yaad aa jana... ye sab meri daily life ka ek bahut pyaara hissa ban chuka hai.</p>
+
+        <p>Humari bhi na kitni saari chhoti-chhoti memories hain. Kuch baatein toh aisi hain jinhe yaad karke aaj bhi apne aap smile aa jaati hai. Aur main chahta hu ki aage bhi hum aise hi bahut saari memories banayein.</p>
+
+        <p>Main ye nahi kahunga ki main hamesha perfect rahunga. Mujhse bhi galtiyan hongi, kabhi main tumhari baat samajhne mein late ho jaunga, kabhi meri kisi baat se tumhe bura bhi lag sakta hai. Lekin main itna zaroor chahta hu ki hum har baat ek dusre se share karein aur ek dusre ko samajhne ki koshish kabhi band na karein.</p>
+
+        <p>Main chahta hu ki tum mere saamne hamesha apni real self reh sako. Khush ho toh khulkar haso, pareshan ho toh bina soche apni baat batao. Tumhe har baar strong banne ka dikhawa karne ki zarurat na pade. Main tumhari baat sunna chahta hu, tumhe samajhna chahta hu.</p>
+
+        <p>2026 mein bahut kuch hua, lekin is saal ki kuch memories mere liye hamesha special rahengi. Aur ab jab 2027 aa raha hai toh dil se bas yahi wish hai ki tumhari life mein bahut saari khushiyan aayein, tumhare saare dreams poore hon aur tum hamesha aage badhti raho.</p>
+
+        <p>Aur haan, apni woh pyaari si smile kabhi mat khona. 🤭</p>
+
+        <div class="love">I LOVE YOU, MERI RASMALAI JIII! 💗</div>
+
+        <p><b>Happy New Year 2027!</b></p>
+
+        <p>Aur last mein bas itna kehna chahta hu...</p>
+
+        <p><i>Thank you for being such a beautiful part of my life. Pta nahi aane wala waqt humare liye kya lekar aayega, lekin main chahta hu ki hum apni har achhi memory ko dil se cherish karein aur ek dusre ki respect aur care hamesha banaye rakhein.</i></p>
+
+        <div class="closing">Yours,</div>
+        <div class="signature">Bandar 🙈</div>
+      </div>
+    </div>
+
+    <div class="end">
+      <div class="heart">💗</div>
+      <h2>Happy New Year 2027</h2>
+      <p>To many more memories, smiles<br>and beautiful moments together...</p>
+      <p>Our story continues... ♡</p>
+    </div>
+  </section>
+</main>
+
+<script>
+function openLetter(){
+  const area=document.getElementById("envelopeArea");
+  const letter=document.getElementById("letter");
+
+  if(letter.style.display==="block") return;
+
+  area.classList.add("open");
+
+  setTimeout(()=>{
+    area.style.display="none";
+    letter.style.display="block";
+    window.scrollTo({top:0,behavior:"smooth"});
+  },850);
+}
+</script>
+</body>
+</html>
